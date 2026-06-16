@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aula360</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <button class="brand-button" data-view="home" aria-label="Torna a l'inici">
+          <span class="brand-mark">Aula360</span>
+        </button>
+      </header>
+
+      <section class="view active" id="home-view">
+        <p class="home-title">Aula360</p>
+
+        <div class="hub-grid">
+          <button class="hub-card groups-card" data-view="groups">
+            <span>01</span>
+            <strong>Grups classe</strong>
+            <small>Alumnes, distribucions, grups de treball i historial.</small>
+          </button>
+          <button class="hub-card screens-card" data-view="screens">
+            <span>02</span>
+            <strong>Pantalles projectables</strong>
+            <small>Prepara superficies netes amb widgets per usar a classe.</small>
+          </button>
+          <button class="hub-card planning-card" data-view="planning">
+            <span>03</span>
+            <strong>Sessions</strong>
+            <small>Planifica activitats, recursos i pantalles vinculades.</small>
+          </button>
+          <button class="hub-card resources-card" data-view="resources">
+            <span>04</span>
+            <strong>Recursos i idees</strong>
+            <small id="home-resources-count">0 elements guardats</small>
+          </button>
+          <button class="hub-card tasks-card" data-view="tasks">
+            <span>05</span>
+            <strong>Tasques internes</strong>
+            <small id="home-tasks-count">0 pendents</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="view" id="groups-view">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Grups classe</p>
+            <h2>Tria un grup o crea'n un de nou</h2>
+          </div>
+          <form class="create-strip" id="group-form">
+            <input id="group-name" required placeholder="Nom del grup" />
+            <input id="group-subject" placeholder="Materia" />
+            <button class="primary-button" type="submit">Crear</button>
+          </form>
+        </div>
+        <div class="group-card-grid" id="groups-list"></div>
+        <section class="open-panel" id="group-detail"></section>
+      </section>
+
+      <section class="view" id="screens-view">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Pantalles projectables</p>
+            <h2>Galeria de pantalles</h2>
+          </div>
+          <button class="primary-button" id="add-screen">Nova pantalla</button>
+        </div>
+        <div class="screen-gallery" id="screens-list"></div>
+        <section class="screen-editor-shell" id="screen-editor"></section>
+      </section>
+
+      <section class="view" id="planning-view">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Sessions</p>
+            <h2>Planificacio per grup</h2>
+          </div>
+          <div class="session-controls">
+            <select id="planning-group"></select>
+            <button class="primary-button" id="add-session">Nova sessio</button>
+          </div>
+        </div>
+        <div class="open-panel">
+          <div class="list" id="sessions-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="resources-view">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Recursos</p>
+            <h2>Biblioteca d'idees i materials</h2>
+          </div>
+        </div>
+        <div class="two-column">
+          <form class="quiet-form" id="resource-form">
+            <input id="resource-title" required placeholder="Titol" />
+            <select id="resource-type">
+              <option>Enllac</option>
+              <option>Video</option>
+              <option>Activitat</option>
+              <option>Simulador</option>
+              <option>Prompt</option>
+              <option>Idea</option>
+            </select>
+            <input id="resource-url" placeholder="URL opcional" />
+            <textarea id="resource-notes" placeholder="Notes"></textarea>
+            <button class="primary-button" type="submit">Guardar</button>
+          </form>
+          <div class="list" id="resources-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="tasks-view">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Tasques</p>
+            <h2>Feina interna del docent</h2>
+          </div>
+        </div>
+        <div class="two-column">
+          <form class="quiet-form" id="task-form">
+            <input id="task-title" required placeholder="Tasca" />
+            <input id="task-due" type="date" />
+            <select id="task-group"></select>
+            <textarea id="task-notes" placeholder="Notes"></textarea>
+            <button class="primary-button" type="submit">Afegir</button>
+          </form>
+          <div class="list" id="tasks-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="projection hidden" id="projection">
+      <button class="projection-close" id="close-projection" aria-label="Tancar projeccio">Tancar</button>
+      <div class="projection-stage" id="projection-stage"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
